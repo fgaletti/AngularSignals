@@ -1,38 +1,21 @@
 <div class="courses-panel">
 
-  <h3>All Courses: {{ counter() }}</h3>
+  <h3>All Courses</h3>
 
-    <!-- <h3>All Courses: {{ counter().value }}</h3> -->
-
-
-    <h3>All CoursesArray: {{ arrayValues().join( ', ') }}</h3>
-
-    <h3>10x: {{ tenXCounter() }}</h3>
-    <h3>100x: {{ hundredXCounter() }}</h3>
-
-  <button class="btn">
+  <button class="btn" (click)="onAddCourse()">
     Add Course
-  </button>
-
-  <button class="btn" (click)="increment()">
-    Increment
-  </button>
-
-    <button class="btn" (click)="cleanup()">
-    Cleanup
   </button>
 
   <mat-tab-group>
 
     <mat-tab label="Beginners">
-
-
-
+      <courses-card-list #beginnerList matTooltip="These are the Beginner Courses"
+       (courseUpdated)="onCourseUpdated($event)"  [courses]="beginnerCourses()"
+      (courseDeleted)="onCourseDeleted($event)" />
     </mat-tab>
 
     <mat-tab label="Advanced">
-
-
+      <courses-card-list (courseUpdated)="onCourseUpdated($event)"   [courses]="advancedCourses()" />
     </mat-tab>
 
   </mat-tab-group>

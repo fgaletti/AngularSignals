@@ -14,6 +14,34 @@ import {LessonDetailComponent} from "./lesson-detail/lesson-detail.component";
 export class LessonsComponent {
 
 
+    mode = signal<'master' | 'detail'>("master");
 
+    lessons = signal<Lesson[]>([]);
+    selectedLesson = signal<Lesson | null>(null);
+    // it should not be an array ??? 
+    //   selectedLesson = signal<Lesson[]>([]);
 
+    lessonsService = inject(LessonsService);
+
+    searchInput = viewChild<ElementRef>('search');  // signal template query -> #search
+    // searchInput = viewChild.required<ElementRef>('search');  // signal query .. required -> force to match
+
+    async onSearch() {
+        const query = this.searchInput()?.nativeElement.value;
+        console.log('search query', query);
+
+        const results = await this.lessonsService.loadLessons({query});
+        this.lessons.set(results);
+    }
+
+    onLessonSelected(lesson: Lesson) {
+        this.mode.set("detail");
+        this.selectedLesson.set(lesson);
+
+    }
+
+    onCancel() {
+        this.mode.set("master");
+        //this.selectedLesson.set(null);
+    }
 }

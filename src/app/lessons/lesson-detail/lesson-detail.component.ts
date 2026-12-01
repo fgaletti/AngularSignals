@@ -15,5 +15,13 @@ import {MessagesService} from "../../messages/messages.service";
 export class LessonDetailComponent {
 
 
+    lesson = input.required<Lesson | null>();
+    lessonUpdated = output<Lesson>();
 
+    cancel = output();
+
+    onCancel() {
+        console.log('LessonDetailComponent onCancel() called');
+        this.cancel.emit(); // emit the cancel event to the parent component
+    }
 }
